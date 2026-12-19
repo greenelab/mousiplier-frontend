@@ -1,61 +1,114 @@
-![](https://github.com/greenelab/adage-frontend/workflows/ci/badge.svg)
+# MousiPLIER
 
-<p align="center">
-  <img width="100" height="100" src="https://raw.githubusercontent.com/greenelab/adage-frontend/master/src/images/logo.svg?sanitize=true">
-</p>
+[Software archive](https://mousiplier.greenelab.com/) ·
+[Paper](https://doi.org/10.1523/ENEURO.0313-23.2024) ·
+[Model and analysis](https://github.com/greenelab/mousiplier)
 
-## Mousiplier front end
+The original explorer let researchers inspect mouse gene expression through
+196 latent variables. Researchers could compare activity across experiments,
+rank participating genes and visualize gene networks. The public instance has
+retired. The archive replays the LV41 example from Zhang et al. in the
+browser. It makes no API requests, accepts no submissions and includes no
+analytics.
 
-Mousiplier is based on [Adage](https://adage.greenelab.com)
+## Local setup
 
-Adage is a tool that helps you explore gene expression data and discover new insights from machine learning models.
-This repository contains the code for the "front end", ie the web app itself.
-The "back end", where the model data is loaded and then provided to the web app, can be found [here](https://github.com/greenelab/adage-backend).
+### Serve the archive
 
+Clone this repository and open [docs/index.html](docs/index.html) directly,
+or serve the static files on loopback with Python 3.
 
+```sh
+git clone https://github.com/greenelab/mousiplier-frontend.git
+cd mousiplier-frontend
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
 
-### About
+Open <http://127.0.0.1:8000/>. Select **Replay example** or choose an
+individual step. With reduced motion enabled, the button advances a step at
+a time. The final result and downloadable numbers work without JavaScript.
+To host a copy on another domain, publish only the files in `docs/` and
+omit or replace `CNAME`. The fallback for old bookmarks in `404.html`
+assumes a site served from the domain root.
 
-This app was built with the [React framework](https://reactjs.org/).
-Specifically, it was created using [Create React App](https://github.com/facebook/create-react-app), a template/starting point for making React apps with minimal setup.
+### Reproduce LV41 from the public model
 
-To edit this source code, you'll likely need to understand some fundamentals of [Git](https://git-scm.com/), [GitHub](https://github.com/), [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS), [modern](https://www.modernjs.com/) [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [React](https://reactjs.org/), [JSX](https://reactjs.org/docs/introducing-jsx.html), [Redux](https://redux.js.org/), the [Node](https://nodejs.org/en/) environment.
+The public weights are enough to examine mouse genes and gene sets without
+a database, a retraining run or the historical API. Run this from the web
+repository with a recent Python 3 installation. The script uses only the
+standard library.
 
-If you want to make changes to the behavior of this app for your own purposes and you need help, you can [contact the team](mailto:team@greenelab.com). If you just want to suggest a change to us, you can [create an issue in this repository](https://github.com/greenelab/adage-frontend/issues).
+```sh
+git clone https://github.com/greenelab/mousiplier.git ../mousiplier
+git -C ../mousiplier checkout --detach 0ef677970c6ba95924221cf2a78b1fc0a3398ee1
+python3 scripts/lv41.py ../mousiplier/output > /tmp/mousiplier-lv41.txt
+diff -u docs/lv41.txt /tmp/mousiplier-lv41.txt
+```
 
+No differences are expected. The script checks the SHA-256 of each source
+matrix. In [the published outputs](https://github.com/greenelab/mousiplier/tree/0ef677970c6ba95924221cf2a78b1fc0a3398ee1/output),
+`filtered_Z.tsv` contains gene weights and `filtered_U.tsv` contains gene set
+weights. Both cover 196 variables. The unfiltered matrices cover a different
+184-variable model. For new expression data, see the model repository's
+[transformation code](https://github.com/greenelab/mousiplier/blob/0ef677970c6ba95924221cf2a78b1fc0a3398ee1/src/transform.py)
+and use the matching `filtered_lambda.txt`.
 
+### Restore the original React interface
 
-### Making changes
+The public model and this repository alone do not reproduce the historical
+service. The [MousiPLIER backend](https://github.com/greenelab/mousiplier-backend)
+requires separate access. To reconstruct the original interface, you need
+that API or a compatible implementation, its database schema, model and
+organism records, gene metadata, participations, network edges, sample and
+experiment metadata, and per-sample activities. See the request definitions
+in [src/backend](src/backend). The underlying ADAGE framework used a different
+dataset.
 
-Set up the necessary infrastructure:
+1. In an isolated environment, restore a matching database snapshot or load
+   reviewed data through the backend import process. Bind your API to
+   loopback and verify the model list at `http://127.0.0.1:8000/api/v1/model/`.
+   Confirm CORS permits your local web origin. Stop the archive preview
+   first if it is using the same port.
+2. Use a separate checkout of the [historical client](https://github.com/greenelab/mousiplier-frontend/tree/50a266f13ba2101f6359f0e28e02855805c93cb1).
+   In `src/backend/index.js`, enable the local server constant and remove
+   the production one. Disable external scripts and telemetry in
+   `public/index.html`, `src/index.js` and `src/pages/about/app.js`. The old
+   gene set feature expects a Tribe integration. Replace it with local gene
+   sets or omit that feature.
+3. The historical client targets Node 16 in `.nvmrc` and Yarn Classic. These
+   legacy dependencies require review. For isolated development after review,
+   use `yarn install --frozen-lockfile`, then
+   `HOST=127.0.0.1 BROWSER=none yarn start`. Avoid `yarn build` here because
+   its legacy wrapper deletes the lockfile. Keep the legacy app private.
+4. Check that the 196-variable model is selected. Compare the displayed
+   weights for LV41 against Gpr6 (7.854) and Gpr88 (7.809) and check
+   experiment activities before relying on a reconstructed service.
 
-1) [Install Git](https://git-scm.com/) (the system that tracks changes to the app source code)
-2) [Fork](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) this repository, and [clone](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) it to your computer (so you have a local copy of the code to make your own changes to)
-3) [Install Node.js](https://nodejs.org/en/download/) (the environment that tests, builds, and packages the app)
-4) [Install Yarn](https://classic.yarnpkg.com/en/docs/install/) (the package manager that installs all the third party dependencies for the app)
-5) Pick and install your favorite command-line interface and text editor for your operating system
+This is a restoration outline. The complete historical stack has not been
+verified against the private database.
 
-In your command line, navigate to the directory where you cloned the repository.
-All commands listed below should be run from there.
+## Example sources
 
-Install the app's package dependencies:
+- The original [Figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11154669/figure/eN-NWR-0313-23F4/)
+  by Zhang et al., © 2024, appears unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  The reconstructed interface uses the seven selected genes and thirteen
+  neighbors shown in panel A. Their arrangement follows the figure.
+- [scripts/lv41.py](scripts/lv41.py) recomputes links touching a selected
+  gene using Pearson correlation across 196 gene weights, retaining values
+  of at least 0.87 for readability. These illustrative links are independent
+  of the historical edge list. Gene weights are rounded to three decimals
+  and positive gene set weights to four. See [the model license](docs/MODEL-LICENSE.txt).
+- The project logo comes from [src/images/logo.svg](src/images/logo.svg).
+  Original web code is covered by [LICENSE.md](LICENSE.md).
 
-1) Run `yarn install`.
-This may take several minutes.
+## Pages handoff for maintainers
 
-Run a local test version of the app:
-
-1) Run `yarn start`.
-This will open a new browser tab with a live preview of the app.
-This command continuously watches for changes in the source code, and automatically updates the preview right in the browser.
-Press `ctrl+c` (or something else, depending on your command line interface) to stop this live preview and run a different command.
-
-Execute all included tests to see if any critical behavior of the app broke due to recent changes:
-
-1) Run `yarn test`.
-Like the previous command, this continuously watches for changes in the source code.
-Press `ctrl+c` to stop the process and run a different command.
-
-Build the app, ie make a bundled, optimized version of the app that can be put on a website:
-
-1) Run `yarn build`.
+Run `python3 scripts/check_archive.py`. Keep the existing `gh-pages`
+branch available for rollback. Merging removes the old React deployment
+workflow. Once approved, set **Settings → Pages → Deploy from a branch**
+to **master → /docs**. Preserve the custom domain in `docs/CNAME` and
+verify HTTPS, the replay, downloads and an old deep link. Switch Pages back
+to the previous branch to roll back if needed. Changing Pages does not
+retire any API, database, credentials or infrastructure. Before separate
+service retirement, preserve approved model files, import scripts and a
+tested private backup of the database.

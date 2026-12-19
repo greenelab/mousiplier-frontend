@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>MousiPLIER · Mouse gene expression explorer</title>
+  <meta name="description" content="Replay an example from the retired MousiPLIER web app, read the paper and explore the public mouse gene expression model locally.">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="replay.js"></script>
+</head>
+<body>
+  <header>
+    <div class="width masthead">
+      <h1><img src="logo.svg" alt="" width="84" height="42">MousiPLIER</h1>
+      <nav aria-label="Resources">
+        <a href="https://doi.org/10.1523/ENEURO.0313-23.2024">Read the paper</a>
+        <a href="https://github.com/greenelab/mousiplier">Model &amp; data</a>
+        <a href="#run">Run locally</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="width">
+    <p class="notice"><strong>Software archive</strong> The public explorer has retired. This example runs entirely in your browser.</p>
+    <h2>Which genes point to the striatum?</h2>
+    <p class="intro">MousiPLIER found 196 patterns of gene expression, called latent variables, across 190,111 mouse RNA-seq samples. Follow one of them, <strong>LV41</strong>, from a brain region to a network of related genes.</p>
+
+    <section id="demo" data-stage="3" aria-label="LV41 example">
+      <div class="toolbar" hidden>
+        <div class="steps" role="group" aria-label="Choose a step">
+          <button type="button" data-step="1" aria-pressed="false">
+            <svg fill="none" stroke="currentColor" stroke-width="2" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l3-9 5 18 3-9h6"/></svg>
+            <span>Latent variables</span>
+          </button>
+          <button type="button" data-step="2" aria-pressed="false">
+            <svg fill="none" stroke="currentColor" stroke-width="2" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2c0 11 14 9 14 20M19 2c0 11-14 9-14 20M6 5h12M8 8h8M8 16h8M6 19h12"/></svg>
+            <span>Genes</span>
+          </button>
+          <button type="button" data-step="3" aria-pressed="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="3"/><circle cx="19" cy="16" r="3"/><circle cx="12" cy="5" r="3"/><path d="M6.5 13.5 10.5 7.5M13.5 7.5l4 6M8 16h8"/></svg>
+            <span>Network</span>
+          </button>
+        </div>
+        <button id="play" type="button">Replay example</button>
+      </div>
+      <div class="workspace">
+        <section>
+          <h3 id="table-title">Selected genes</h3>
+          <div class="query">
+            <svg fill="none" stroke="currentColor" stroke-width="2" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <strong>LV41</strong>
+            <span>Mouse · 196 latent variables</span>
+          </div>
+          <table aria-labelledby="table-title">
+            <thead><tr><th>Gene</th><th>Entrez ID</th><th>Description</th><th>Weight</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gpr6</th><td>140741</td><td>G protein-coupled receptor 6</td><td>7.854</td></tr>
+              <tr><th scope="row">Gpr88</th><td>64378</td><td>G protein-coupled receptor 88</td><td>7.809</td></tr>
+              <tr><th scope="row">Pde10a</th><td>23984</td><td>Phosphodiesterase 10A</td><td>7.778</td></tr>
+              <tr><th scope="row">Gng7</th><td>14708</td><td>G protein subunit gamma 7</td><td>7.745</td></tr>
+              <tr><th scope="row">Ppp1r1b</th><td>19049</td><td>Protein phosphatase 1 inhibitor</td><td>7.740</td></tr>
+              <tr><th scope="row">Pde1b</th><td>18574</td><td>Phosphodiesterase 1B</td><td>7.625</td></tr>
+              <tr><th scope="row">Adora2a</th><td>11540</td><td>Adenosine A2A receptor</td><td>7.217</td></tr>
+            </tbody>
+          </table>
+          <a class="export" href="lv41.txt" download>
+            <svg fill="none" stroke="currentColor" stroke-width="2" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
+            Download example data
+          </a>
+        </section>
+
+        <section id="sets" hidden>
+          <h3>Gene set weights for LV41</h3>
+          <div class="set-weights">
+            <p>Of the four gene sets with a positive weight, markers of the <strong>striatum</strong> carry the most weight by far.</p>
+            <dl>
+              <dt>Striatum</dt><dd><meter min="0" max="2.2" value="2.1888"></meter>2.1888</dd>
+              <dt>Cerebral cortex</dt><dd><meter min="0" max="2.2" value="0.0527"></meter>0.0527</dd>
+              <dt>Neuroendocrine cell</dt><dd><meter min="0" max="2.2" value="0.0269"></meter>0.0269</dd>
+              <dt>Type I spiral ganglion neuron</dt><dd><meter min="0" max="2.2" value="0.0250"></meter>0.0250</dd>
+            </dl>
+          </div>
+        </section>
+        <section id="network">
+          <h3>Gene network</h3>
+          <svg viewBox="0 0 540 384" role="img" aria-labelledby="graph-title graph-desc" id="graph">
+            <title id="graph-title">LV41 gene network</title>
+            <desc id="graph-desc">The seven selected genes are shown in green. The other 13 genes have similar weight profiles across the model. The example download lists every connection and correlation.</desc>
+            <g class="selection" fill="none" stroke="#26a36c" stroke-width="1.4" opacity=".78">
+              <path d="M345 36L421 310 M345 36L56 150 M345 36L451 231 M345 36L461 30 M345 36L114 301 M345 36L192 354"/>
+              <path d="M421 310L56 150 M421 310L451 231 M421 310L461 30 M421 310L114 301 M421 310L192 354"/>
+              <path d="M56 150L451 231 M56 150L461 30 M56 150L114 301 M56 150L192 354"/>
+              <path d="M451 231L461 30 M451 231L114 301 M451 231L192 354"/>
+              <path d="M461 30L114 301 M461 30L192 354"/>
+              <path d="M114 301L192 354"/>
+            </g>
+            <g class="neighbors" fill="none" stroke="#26a36c" opacity=".5">
+              <path d="M345 36L112 70 M345 36L219 44 M345 36L263 111 M345 36L407 94 M345 36L160 133 M345 36L350 166 M345 36L53 227 M345 36L149 210 M345 36L247 190 M345 36L333 246 M345 36L228 269 M345 36L303 331"/>
+              <path d="M421 310L112 70 M421 310L219 44 M421 310L263 111 M421 310L407 94 M421 310L160 133 M421 310L53 227 M421 310L247 190 M421 310L228 269 M421 310L303 331"/>
+              <path d="M56 150L112 70 M56 150L263 111 M56 150L53 227 M56 150L247 190 M56 150L228 269 M56 150L303 331"/>
+              <path d="M451 231L112 70 M451 231L219 44 M451 231L263 111 M451 231L407 94 M451 231L484 159 M451 231L160 133 M451 231L350 166 M451 231L53 227 M451 231L149 210 M451 231L247 190 M451 231L333 246 M451 231L228 269 M451 231L303 331"/>
+              <path d="M461 30L112 70 M461 30L219 44 M461 30L263 111 M461 30L53 227 M461 30L303 331"/>
+              <path d="M114 301L112 70 M114 301L219 44 M114 301L263 111 M114 301L407 94 M114 301L484 159 M114 301L160 133 M114 301L350 166 M114 301L53 227 M114 301L247 190 M114 301L333 246 M114 301L228 269 M114 301L303 331"/>
+              <path d="M192 354L112 70 M192 354L263 111 M192 354L303 331"/>
+            </g>
+            <g class="neighbors" fill="#e9eff0" text-anchor="middle" font-size="15" font-weight="500">
+              <g transform="translate(112 70)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Drd1</text></g>
+              <g transform="translate(219 44)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Rxrg</text></g>
+              <g transform="translate(263 111)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Krt9</text></g>
+              <g transform="translate(407 94)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Scn4b</text></g>
+              <g transform="translate(484 159)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Dgkb</text></g>
+              <g transform="translate(160 133)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Chrm4</text></g>
+              <g transform="translate(350 166)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Mchr1</text></g>
+              <g transform="translate(53 227)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Rasd2</text></g>
+              <g transform="translate(149 210)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Ptpn5</text></g>
+              <g transform="translate(247 190)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Cpne5</text></g>
+              <g transform="translate(333 246)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Phactr1</text></g>
+              <g transform="translate(228 269)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Drd2</text></g>
+              <g transform="translate(303 331)"><ellipse rx="43" ry="21" stroke="#8da5ab"/><text fill="#172e36" y="5">Penk</text></g>
+            </g>
+            <g class="selection" fill="#008359" text-anchor="middle" font-size="15" font-weight="600">
+              <g transform="translate(345 36)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Gpr6</text></g>
+              <g transform="translate(421 310)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Gpr88</text></g>
+              <g transform="translate(56 150)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Pde10a</text></g>
+              <g transform="translate(451 231)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Gng7</text></g>
+              <g transform="translate(461 30)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Ppp1r1b</text></g>
+              <g transform="translate(114 301)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Pde1b</text></g>
+              <g transform="translate(192 354)"><ellipse rx="43" ry="21" stroke="#007653"/><text fill="white" y="5">Adora2a</text></g>
+            </g>
+          </svg>
+          <p class="legend"><span>Selected genes</span><span id="other-key">Related genes</span></p>
+        </section>
+      </div>
+      <p id="caption" role="status">The seven selected genes share similar model weights with 13 other genes. Lines show similarities across all 196 latent variables.</p>
+    </section>
+    <p class="credit">Reconstructed from <a href="figure-4.jpg">Figure 4</a> and the <a href="https://github.com/greenelab/mousiplier/tree/0ef677970c6ba95924221cf2a78b1fc0a3398ee1/output">published weights</a>. Lines connect genes with a Pearson correlation of at least 0.87 in their weight profiles. They do not imply physical interactions.</p>
+
+    <div class="resources">
+      <section>
+        <h2>Inside the original app</h2>
+        <p>Researchers could also cluster samples by their activity across latent variables and compare experiments. The paper shows all three views.</p>
+        <a class="source" href="https://doi.org/10.1523/ENEURO.0313-23.2024">MousiPLIER: A Mouse Pathway-Level Information Extractor Model</a>
+        <p class="byline">Zhang, Heil, Mao, Chikina, Greene &amp; Heller<br><i>eNeuro</i> · 2024</p>
+        <details>
+          <summary>View the original screenshots</summary>
+          <figure>
+            <a href="figure-4.jpg"><img src="figure-4.jpg" width="800" height="822" loading="lazy" alt="Gene list beside a network, sample heatmap grouped by experiment, and ranked gene and experiment tables for LV41."></a>
+            <figcaption><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11154669/figure/eN-NWR-0313-23F4/">Figure 4</a> © 2024 Zhang et al. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original image unchanged.</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section id="run">
+        <h2>Run MousiPLIER locally</h2>
+        <p>To replay this example, clone the <a href="https://github.com/greenelab/mousiplier-frontend">web repository</a> and open <code>docs/index.html</code>. You can also serve <code>docs/</code> from the repository root with Python.</p>
+        <pre><code>python3 -m http.server 8000 --bind 127.0.0.1 --directory docs</code></pre>
+        <p>Visit <code>http://127.0.0.1:8000/</code>. The <a href="https://github.com/greenelab/mousiplier">public model</a> includes all 196 variables. The historical interactive service also required a separate backend and a populated database.</p>
+        <a class="source" href="https://github.com/greenelab/mousiplier-frontend#local-setup">Reproduce LV41 or restore the interface →</a>
+      </section>
+    </div>
+  </main>
+  <footer class="width">Greene Lab · MousiPLIER <a href="MODEL-LICENSE.txt">Model license</a></footer>
+</body>
+</html>
