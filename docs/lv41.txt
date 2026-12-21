@@ -1,0 +1,97 @@
+gene	LV41_weight
+Gpr6	7.854
+Gpr88	7.809
+Pde10a	7.778
+Gng7	7.745
+Ppp1r1b	7.740
+Pde1b	7.625
+Adora2a	7.217
+
+gene_set	LV41_weight
+striatum	2.1888
+cerebral_cortex	0.0527
+neuroendocrine_cell	0.0269
+type_i_spiral_ganglion_neuron	0.0250
+
+gene_a	gene_b	pearson_r
+Gpr6	Gpr88	0.982786
+Gpr6	Pde10a	0.971013
+Gpr6	Gng7	0.992745
+Gpr6	Ppp1r1b	0.967849
+Gpr6	Pde1b	0.989188
+Gpr6	Adora2a	0.943216
+Gpr6	Drd1	0.989254
+Gpr6	Rxrg	0.899119
+Gpr6	Krt9	0.941172
+Gpr6	Scn4b	0.873642
+Gpr6	Chrm4	0.874274
+Gpr6	Mchr1	0.891438
+Gpr6	Rasd2	0.910585
+Gpr6	Ptpn5	0.877663
+Gpr6	Cpne5	0.897060
+Gpr6	Phactr1	0.876089
+Gpr6	Drd2	0.888837
+Gpr6	Penk	0.972893
+Gpr88	Pde10a	0.977775
+Gpr88	Gng7	0.976505
+Gpr88	Ppp1r1b	0.953103
+Gpr88	Pde1b	0.973684
+Gpr88	Adora2a	0.933252
+Gpr88	Drd1	0.980471
+Gpr88	Rxrg	0.881732
+Gpr88	Krt9	0.923945
+Gpr88	Scn4b	0.871177
+Gpr88	Chrm4	0.902097
+Gpr88	Rasd2	0.900660
+Gpr88	Cpne5	0.894119
+Gpr88	Drd2	0.879904
+Gpr88	Penk	0.980668
+Pde10a	Gng7	0.965934
+Pde10a	Ppp1r1b	0.941430
+Pde10a	Pde1b	0.963706
+Pde10a	Adora2a	0.920237
+Pde10a	Drd1	0.972857
+Pde10a	Krt9	0.918462
+Pde10a	Rasd2	0.890414
+Pde10a	Cpne5	0.904649
+Pde10a	Drd2	0.879420
+Pde10a	Penk	0.957639
+Gng7	Ppp1r1b	0.964749
+Gng7	Pde1b	0.992774
+Gng7	Adora2a	0.936750
+Gng7	Drd1	0.987175
+Gng7	Rxrg	0.892382
+Gng7	Krt9	0.940439
+Gng7	Scn4b	0.870447
+Gng7	Dgkb	0.881769
+Gng7	Chrm4	0.891106
+Gng7	Mchr1	0.911181
+Gng7	Rasd2	0.908685
+Gng7	Ptpn5	0.873656
+Gng7	Cpne5	0.900734
+Gng7	Phactr1	0.907754
+Gng7	Drd2	0.882021
+Gng7	Penk	0.960128
+Ppp1r1b	Pde1b	0.958842
+Ppp1r1b	Adora2a	0.911481
+Ppp1r1b	Drd1	0.958932
+Ppp1r1b	Rxrg	0.870343
+Ppp1r1b	Krt9	0.909671
+Ppp1r1b	Rasd2	0.886105
+Ppp1r1b	Penk	0.941910
+Pde1b	Adora2a	0.935691
+Pde1b	Drd1	0.984421
+Pde1b	Rxrg	0.888280
+Pde1b	Krt9	0.931360
+Pde1b	Scn4b	0.876760
+Pde1b	Dgkb	0.870399
+Pde1b	Chrm4	0.881946
+Pde1b	Mchr1	0.914219
+Pde1b	Rasd2	0.903169
+Pde1b	Cpne5	0.898195
+Pde1b	Phactr1	0.897263
+Pde1b	Drd2	0.876554
+Pde1b	Penk	0.958675
+Adora2a	Drd1	0.936543
+Adora2a	Krt9	0.889354
+Adora2a	Penk	0.921841
